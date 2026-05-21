@@ -149,7 +149,8 @@ function loadModule(moduleName, submenu = null, pushState = true) {
         else if (moduleName === 'informações institucionais' && submenu === 'Estrutura organizacional') newPath += 'estrutura-organizacional';
         else if (moduleName === 'informações institucionais' && submenu === 'Competências') newPath += 'competencias';
         else if (moduleName === 'informações prioritárias' && submenu === 'Perguntas frequentes (FAQ)') newPath += 'perguntas-frequentes';
-
+        else if (moduleName === 'lgpd e governo digital' && submenu === 'Política de privacidade') newPath += 'politica-privacidade';
+        else if (moduleName === 'lgpd e governo digital' && submenu === 'Termos de uso') newPath += 'termos-uso';
 
         if (newPath !== window.location.pathname) {
             history.pushState({ module: moduleName, submenu: submenu }, "", newPath);
@@ -194,6 +195,15 @@ function loadModule(moduleName, submenu = null, pushState = true) {
                 break;
             case 'acessibilidade':
                 loadDefaultModule(moduleName, submenu);
+                break;
+            case 'lgpd e governo digital':
+                if (submenu === 'Política de privacidade') {
+                    loadPoliticaPrivacidadeModule(moduleName, submenu);
+                } else if (submenu === 'Termos de uso') {
+                    loadTermosUsoModule(moduleName, submenu);
+                } else {
+                    loadDefaultModule(moduleName, submenu);
+                }
                 break;
             default:
                 loadDefaultModule(moduleName, submenu);
@@ -348,6 +358,44 @@ function loadRGFModule(moduleName, submenu) {
         </div>
         <div class="module-content">
             <iframe src="listaarquivosrgf/index.php" 
+                    style="width: 100%; min-height: 800px; border: none; border-radius: 8px;"
+                    onload="this.style.height = (this.contentWindow.document.body.scrollHeight + 50) + 'px';">
+            </iframe>
+        </div>
+    `;
+}
+
+// Função para carregar o módulo de política de privacidade
+function loadPoliticaPrivacidadeModule(moduleName, submenu) {
+    const workspace = document.getElementById('workspace');
+
+    workspace.innerHTML = `
+        ${getBreadcrumbsHTML(moduleName, submenu)}
+        <div class="module-header">
+            <h2><i class="fas fa-shield-alt"></i> Política de Privacidade</h2>
+            <p>Política de privacidade em conformidade com a LGPD</p>
+        </div>
+        <div class="module-content">
+            <iframe src="lgpd/privacidade.php"
+                    style="width: 100%; min-height: 800px; border: none; border-radius: 8px;"
+                    onload="this.style.height = (this.contentWindow.document.body.scrollHeight + 50) + 'px';">
+            </iframe>
+        </div>
+    `;
+}
+
+// Função para carregar o módulo de termos de uso
+function loadTermosUsoModule(moduleName, submenu) {
+    const workspace = document.getElementById('workspace');
+
+    workspace.innerHTML = `
+        ${getBreadcrumbsHTML(moduleName, submenu)}
+        <div class="module-header">
+            <h2><i class="fas fa-file-contract"></i> Termos de Uso</h2>
+            <p>Termos e condições de uso do Portal da Transparência</p>
+        </div>
+        <div class="module-content">
+            <iframe src="lgpd/termos.php"
                     style="width: 100%; min-height: 800px; border: none; border-radius: 8px;"
                     onload="this.style.height = (this.contentWindow.document.body.scrollHeight + 50) + 'px';">
             </iframe>
@@ -582,6 +630,12 @@ function handleRouting() {
     } else if (path === 'perguntas-frequentes') {
         loadModule('informações prioritárias', 'Perguntas frequentes (FAQ)', false);
         setActiveMenuItemByTitle('Informações Prioritárias');
+    } else if (path === 'politica-privacidade') {
+        loadModule('lgpd e governo digital', 'Política de privacidade', false);
+        setActiveMenuItemByTitle('LGPD e Governo Digital');
+    } else if (path === 'termos-uso') {
+        loadModule('lgpd e governo digital', 'Termos de uso', false);
+        setActiveMenuItemByTitle('LGPD e Governo Digital');
     } else {
         loadDashboard(false);
     }
