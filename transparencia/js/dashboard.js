@@ -271,7 +271,7 @@ function loadCompetenciasModule(moduleName, submenu) {
             <p>Competências institucionais baseadas na Cartilha PNTP 2026, esta seção apresenta as competências essenciais do Portal de Transparência Pública Municipal.</p>
         </div>
         <div class="module-content">
-        <iframe src="./competencias/competencias.php"
+        <iframe src="competencias/competencias.php"
             style="width: 100%; min-height: 800px; border: none; border-radius: 8px;"
             onload="this.style.height = (this.contentWindow.document.body.scrollHeight + 50) + 'px';">
         </iframe>
@@ -290,7 +290,7 @@ function loadFAQModule(moduleName, submenu) {
             <p>Encontre respostas para as dúvidas mais comuns sobre o Portal da Transparência</p>
         </div>
         <div class="module-content">
-            <iframe src="./faq/faq.php"
+            <iframe src="faq/faq.php"
                     style="width: 100%; min-height: 800px; border: none; border-radius: 8px;"
                     onload="this.style.height = (this.contentWindow.document.body.scrollHeight + 50) + 'px';">
             </iframe>
