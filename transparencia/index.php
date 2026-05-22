@@ -1,8 +1,3 @@
-<?php
-/* Caminho base para acessar o mapa.php de qualquer lugar */
-$basePath = '/extensao-lp3-faculdade/transparencia';
-?>
-
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -79,7 +74,7 @@ $basePath = '/extensao-lp3-faculdade/transparencia';
                 <div class="footer-section">
                     <h3>Links Rápidos</h3>
                     <ul>
-                        <li><a href="<?= $basePath ?>/mapa/mapa.php"><i class="fas fa-sitemap"></i> Mapa do Site</a></li>
+                        <li><a href="mapa/mapa.php"><i class="fas fa-sitemap"></i> Mapa do Site</a></li>
                         <li><a href="#">Lei de Acesso à Informação</a></li>
                         <li><a href="#">Portal da Transparência Federal</a></li>
                         <li><a href="#">Tribunal de Contas</a></li>
