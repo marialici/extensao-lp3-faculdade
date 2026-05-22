@@ -174,9 +174,10 @@ function loadModule(moduleName, submenu = null, pushState = true) {
             case 'informações institucionais':
                 if (submenu === 'Estrutura organizacional') {
                     loadEstruturaModule(moduleName, submenu);
-
                 } else if (submenu === 'Competências') {
                     loadCompetenciasModule(moduleName, submenu);
+                } else {
+                    loadDefaultModule(moduleName, submenu);
                 }
                 break;
             case 'informações prioritárias':
@@ -729,7 +730,20 @@ document.addEventListener('DOMContentLoaded', function() {
     setupSidebarToggle();
     setupSearchDropdown();
     setupUserWay(); // Inicializa o UserWay
-    handleRouting();
+    
+    // Verifica sessionStorage ANTES do handleRouting para não sobrescrever
+    const moduloSalvo = sessionStorage.getItem('moduloSelecionado');
+    if (moduloSalvo) {
+        const dados = JSON.parse(moduloSalvo);
+        sessionStorage.removeItem('moduloSelecionado');
+        loadModule(dados.modulo, dados.submenu); // sem .toLowerCase() - já vem correto do PHP
+        const itemAtivo = menuItems.find(i =>
+            (i.module || i.title.toLowerCase()) === dados.modulo
+        );
+        if (itemAtivo) setActiveMenuItemByTitle(itemAtivo.title);
+    } else {
+        handleRouting();
+    }
 });
 
 // Lidar com os botões de voltar/avançar do navegador

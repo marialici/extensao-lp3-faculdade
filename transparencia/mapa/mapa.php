@@ -2,15 +2,18 @@
 $menuItems = [
     [
         "title" => "Informações Prioritárias",
+        "module" => "informações prioritárias",
         "icon" => "fas fa-star",
         "submenus" => [
             "Informações essenciais",
             "Dados críticos",
-            "Indicadores principais"
+            "Indicadores principais",
+            "Perguntas frequentes (FAQ)"
         ]
     ],
     [
         "title" => "Informações Institucionais",
+        "module" => "informações institucionais",
         "icon" => "fas fa-university",
         "submenus" => [
             "Estrutura organizacional",
@@ -20,6 +23,7 @@ $menuItems = [
     ],
     [
         "title" => "Receita",
+        "module" => "receita",
         "icon" => "fas fa-money-bill-wave",
         "submenus" => [
             "Receitas orçamentárias",
@@ -29,6 +33,7 @@ $menuItems = [
     ],
     [
         "title" => "Despesa",
+        "module" => "despesa",
         "icon" => "fas fa-file-invoice-dollar",
         "submenus" => [
             "Despesas orçamentárias",
@@ -38,6 +43,7 @@ $menuItems = [
     ],
     [
         "title" => "Convênios e Transferências",
+        "module" => "convênios e transferências",
         "icon" => "fas fa-handshake",
         "submenus" => [
             "Convênios celebrados",
@@ -47,6 +53,7 @@ $menuItems = [
     ],
     [
         "title" => "Recursos Humanos",
+        "module" => "recursos humanos",
         "icon" => "fas fa-users",
         "submenus" => [
             "Quadro de servidores",
@@ -56,6 +63,7 @@ $menuItems = [
     ],
     [
         "title" => "Diárias",
+        "module" => "diárias",
         "icon" => "fas fa-plane",
         "submenus" => [
             "Solicitações de diárias",
@@ -65,6 +73,7 @@ $menuItems = [
     ],
     [
         "title" => "Licitações",
+        "module" => "licitações",
         "icon" => "fas fa-gavel",
         "submenus" => [
             "Editais publicados",
@@ -74,6 +83,7 @@ $menuItems = [
     ],
     [
         "title" => "Contratos",
+        "module" => "contratos",
         "icon" => "fas fa-file-contract",
         "submenus" => [
             "Relação de contratos",
@@ -83,6 +93,7 @@ $menuItems = [
     ],
     [
         "title" => "Obras",
+        "module" => "obras",
         "icon" => "fas fa-hard-hat",
         "submenus" => [
             "Obras em andamento",
@@ -92,6 +103,7 @@ $menuItems = [
     ],
     [
         "title" => "Planejamento e Prestação de Contas",
+        "module" => "planejamento",
         "icon" => "fas fa-chart-line",
         "submenus" => [
             "RGF",
@@ -102,6 +114,7 @@ $menuItems = [
     ],
     [
         "title" => "SIC",
+        "module" => "sic",
         "icon" => "fas fa-info-circle",
         "submenus" => [
             "Serviço de Informação ao Cidadão",
@@ -111,6 +124,7 @@ $menuItems = [
     ],
     [
         "title" => "Acessibilidade",
+        "module" => "acessibilidade",
         "icon" => "fas fa-universal-access",
         "submenus" => [
             "Declaração de acessibilidade",
@@ -120,6 +134,7 @@ $menuItems = [
     ],
     [
         "title" => "Ouvidoria",
+        "module" => "ouvidoria",
         "icon" => "fas fa-headset",
         "submenus" => [
             "Registro de manifestações",
@@ -129,6 +144,7 @@ $menuItems = [
     ],
     [
         "title" => "LGPD e Governo Digital",
+        "module" => "lgpd e governo digital",
         "icon" => "fas fa-shield-alt",
         "submenus" => [
             "Política de privacidade",
@@ -138,6 +154,7 @@ $menuItems = [
     ],
     [
         "title" => "Renúncia de Receita",
+        "module" => "renúncia de receita",
         "icon" => "fas fa-hand-holding-usd",
         "submenus" => [
             "Isenções fiscais",
@@ -147,6 +164,7 @@ $menuItems = [
     ],
     [
         "title" => "Emendas parlamentares",
+        "module" => "emendas parlamentares",
         "icon" => "fas fa-file-signature",
         "submenus" => [
             "Emendas impositivas",
@@ -156,6 +174,7 @@ $menuItems = [
     ],
     [
         "title" => "Saúde",
+        "module" => "saúde",
         "icon" => "fas fa-heartbeat",
         "submenus" => [
             "Recursos aplicados",
@@ -165,6 +184,7 @@ $menuItems = [
     ],
     [
         "title" => "Educação",
+        "module" => "educação",
         "icon" => "fas fa-graduation-cap",
         "submenus" => [
             "Recursos aplicados",
@@ -174,6 +194,7 @@ $menuItems = [
     ],
     [
         "title" => "Atividades Finalísticas",
+        "module" => "atividades finalísticas",
         "icon" => "fas fa-tasks",
         "submenus" => [
             "Poder Legislativo",
@@ -227,12 +248,16 @@ $menuItems = [
                 <?php foreach($menuItems as $item): ?>
                     <div class="topico">
                         <h2>
-                            <i class="<?php echo $item['icon']; ?>"></i>
-                            <?php echo $item['title']; ?>
+                            <i class="<?= $item['icon'] ?>"></i>
+                            <?= htmlspecialchars($item['title']) ?>
                         </h2>
                         <ul>
-                            <?php foreach($item['submenus'] as $submenu): ?>
-                                <li><a href="../index.php">- <?php echo $submenu; ?></a></li>
+                            <?php foreach ($item['submenus'] as $submenu): ?>
+                                <li>
+                                    <a href="#" onclick="navigateToModule('<?= addslashes($item['module']) ?>', '<?= addslashes($submenu) ?>'); return false;">
+                                        <?= htmlspecialchars($submenu) ?>
+                                    </a>
+                                </li>
                             <?php endforeach; ?>
                         </ul>
                     </div>
@@ -273,23 +298,13 @@ $menuItems = [
         </footer>
 
         <script>
-            document.addEventListener('DOMContentLoaded', function(){
-                const moduloSalvo = sessionStorage.getItem('moduloSelecionado');
-
-                if(moduloSalvo){
-                    const dados = JSON.parse(moduloSalvo);
-                    sessionStorage.removeItem('moduloSelecionado');
-
-                    if(typeof loadModule === 'function'){
-                        loadModule(
-                            dados.modulo.toLowerCase(),
-                            dados.submenu
-                        );
-                    }
-                }
-            });
+        function navigateToModule(module, submenu) {
+            sessionStorage.setItem('moduloSelecionado', JSON.stringify({
+                modulo: module,
+                submenu: submenu
+            }));
+            window.location.href = '../index.php';
+        }
         </script>
-
-        <script src="../js/dashboard.js"></script>
     </body>
 </html>
